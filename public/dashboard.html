@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenAuth | Dashboard</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        body {
+            overflow: auto;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .logout-btn:hover {
+            color: #fff;
+            border-color: #ff4d4d;
+            background: rgba(255, 77, 77, 0.1);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .stat-card h3 {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .stat-card p {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-chip">
+                <div class="avatar" id="user-initial">U</div>
+                <div>
+                    <div id="user-display-name">User Name</div>
+                    <small style="color: var(--text-muted)">Premium Member</small>
+                </div>
+            </div>
+            <nav>
+                <ul style="list-style: none;">
+                    <li
+                        style="padding: 12px; background: rgba(255,215,0,0.1); border-radius: 8px; color: var(--primary); margin-bottom: 8px;">
+                        Overview</li>
+                    <li style="padding: 12px; color: var(--text-muted);">Analytics</li>
+                    <li style="padding: 12px; color: var(--text-muted);">Settings</li>
+                </ul>
+            </nav>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <h1>Dashboard Overview</h1>
+            <p class="subtitle">Welcome back! Here's what's happening today.</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <h3>Active Sessions</h3>
+                    <p>12</p>
+                </div>
+                <div class="stat-card">
+                    <h3>3D Models Loaded</h3>
+                    <p>847</p>
+                </div>
+                <div class="stat-card">
+                    <h3>System Health</h3>
+                    <p>99.9%</p>
+                </div>
+            </div>
+
+            <div
+                style="margin-top: 40px; padding: 20px; border: 1px dashed var(--glass-border); border-radius: 16px; text-align: center; color: var(--text-muted);">
+                [ Interactive 3D Chart Placeholder ]
+                <p style="font-size: 0.8rem; margin-top: 10px;">The 3D background continues to respond to your
+                    movements.</p>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { Scene3D } from './assets/js/scene.js';
+        new Scene3D('canvas-container');
+
+        // Check authentication
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user'));
+
+        if (!token || !user) {
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('user-display-name').innerText = user.username;
+            document.getElementById('user-initial').innerText = user.username[0].toUpperCase();
+        }
+
+        window.logout = () => {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        };
+    </script>
+</body>
+
+</html>
